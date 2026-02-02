@@ -2,6 +2,12 @@ import Link from 'next/link';
 import { ArrowLeft, Heart, Lock, Play, CheckCircle } from 'lucide-react';
 import { pilares, conteudosPilar } from '@/lib/data';
 
+export function generateStaticParams() {
+  return pilares.map((pilar) => ({
+    slug: pilar.id,
+  }));
+}
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
